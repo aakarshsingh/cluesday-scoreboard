@@ -59,7 +59,7 @@
 - `ObjectMapper` bean is defined manually in `PasswordEncoderConfig` (Boot 4 / Jackson 3 default doesn't cover `com.fasterxml` 2.x).
 - `.mvn/jvm.config` sets `--enable-native-access=ALL-UNNAMED`.
 - Railway IaC: `.railway/railway.ts` (npm `railway` pkg) is authoritative on `railway config apply` — anything undeclared (vars, GitHub source) gets removed. Always `railway config plan` first; expect 0 destroys. `railway.toml` removed (Railway stops reading it 2027-01-01). Custom domain `cluesday.aakarsh.app` is declared in IaC with port 8080; it must match `PORT`/`server.port` or the edge returns "Application failed to respond".
-- Runs Tue 17:00 to Wed 05:00 IST only: `cronSchedule` in `railway.ts` (UTC) starts it, `AutoShutdownService` exits 0 after `RUN_FOR` unless a quiz is active. Off-schedule start: `railway cron run`.
+- Runs Tue 17:00 to Wed 05:00 IST only: `cronSchedule` in `railway.ts` (UTC) starts it, `AutoShutdownService` exits 0 after `RUN_FOR` unless a quiz is active. Railway forces restart policy `NEVER` on scheduled services, so `run.sh` restarts the app after a crash. Off-schedule start: `railway cron run`. Any deploy or `config apply` stops a running app until the next start.
 - Railway CLI is at `~/scoop/shims` (not on Git Bash PATH); JDK 25 at `C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot`.
 - OGNL is not on the classpath: any programmatic Thymeleaf engine must be `SpringTemplateEngine` (SpEL), not plain `TemplateEngine`.
 - Template smoke test without DB: render templates via `SpringTemplateEngine` + `ClassLoaderTemplateResolver` on `target/classes` with an in-memory `QuizService(e -> {}, null, null)`.

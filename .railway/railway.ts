@@ -20,11 +20,13 @@ export default defineRailway(() => {
   const cluesday_scoreboard = service("cluesday-scoreboard", {
     source: github("aakarshsingh/cluesday-scoreboard", { branch: "main" }),
     build: { builder: "DOCKERFILE", dockerfilePath: "Dockerfile" },
-    start: "java -jar app.jar",
+    start: "sh run.sh",
     // Railway only routes traffic once "/" answers, so deploys don't 502 during startup.
     healthcheck: "/",
     healthcheckTimeout: 120,
-    deploy: { cronSchedule: START_SCHEDULE_UTC },
+    // Railway forces NEVER on scheduled services; run.sh restarts the app after a crash.
+    // Declared only to keep `railway config plan` clean.
+    deploy: { cronSchedule: START_SCHEDULE_UTC, restartPolicyType: "NEVER" },
     domains: [{ domain: "cluesday.aakarsh.app", port: APP_PORT }],
     env: {
       PORT: String(APP_PORT),
