@@ -89,7 +89,7 @@ railway config plan         # always review first — expect 0 destroys
 railway config apply
 ```
 
-`railway config apply` is authoritative: it **removes** anything not declared in `railway.ts`, including variables and the GitHub source. `railway.toml` is the legacy config-as-code file. It is deprecated and stops working on 2026-12-01.
+`railway config apply` is authoritative: it **removes** anything not declared in `railway.ts`, including variables and the GitHub source. The custom domain and its target port (8080, matching `PORT`) are declared there too.
 
 ### Persistence
 
