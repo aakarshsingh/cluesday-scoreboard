@@ -97,7 +97,9 @@ The app only runs on quiz night, to save Railway usage: **Tuesday 17:00 to Wedne
 
 - Railway starts it on the `cronSchedule` in `railway.ts`, which is in UTC.
 - The app stops itself after `RUN_FOR` (`12h`). An active quiz postpones that until someone ends or discards it. If `RUN_FOR` is unset, as it is locally, the app never stops itself.
-- To run it at another time, use `railway cron run`. It stays up for `RUN_FOR` from then.
+- If the app crashes, `run.sh` restarts it, up to 10 times. The live quiz is lost, and `RUN_FOR` counts from the restart.
+- To run it at another time, use `railway cron run` (after `railway link`). It stays up for `RUN_FOR` from then.
+- `railway config apply` and pushes to `main` redeploy, which **stops the app if it is running**. Don't do either on quiz night.
 
 ### Persistence
 
