@@ -1,0 +1,49 @@
+name: Build
+
+# Builds the production image and checks that the app starts and reaches the database.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: cluesday
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-retries 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Build image
+        run: docker build -t app .
+
+      - name: Start the app and log in
+        run: |
+          docker run -d --name app --network host -e PGHOST=localhost -e PGPASSWORD=test app
+          for i in $(seq 1 30); do
+            curl -fs -o /dev/null http://localhost:8080/ && break
+            sleep 2
+          done
+          curl -fsS -o /dev/null http://localhost:8080/
+          curl -fsS -o /dev/null -u admin:changeme http://localhost:8080/quizmaster/history
+
+      - name: Show app log
+        if: always()
+        run: docker logs app

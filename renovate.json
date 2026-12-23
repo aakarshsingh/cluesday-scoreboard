@@ -1,0 +1,44 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Merging to main redeploys the app, which loses a live quiz. So nothing merges by itself, and PRs arrive on Thursdays, well away from Tuesday's quiz night.",
+  "extends": ["config:recommended", ":semanticCommitTypeAll(chore)"],
+  "timezone": "Asia/Kolkata",
+  "schedule": ["* 6-22 * * 4"],
+  "minimumReleaseAge": "7 days",
+  "osvVulnerabilityAlerts": true,
+  "packageRules": [
+    {
+      "description": "One PR a week for routine updates. Major versions get their own.",
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "routine updates"
+    },
+    {
+      "description": "Keep the CI database on the major version production runs.",
+      "matchPackageNames": ["postgres"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Stay on Java LTS releases, and move pom.xml and the Dockerfile together by hand.",
+      "matchPackageNames": ["eclipse-temurin"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Scripts loaded from unpkg in the HTML templates",
+      "managerFilePatterns": ["/\\.html$/"],
+      "matchStrings": ["unpkg\\.com/(?<depName>[^@\"/]+)@(?<currentValue>[0-9][0-9.]*)"],
+      "datasourceTemplate": "npm"
+    },
+    {
+      "customType": "regex",
+      "description": "Images used by services in the Railway config",
+      "managerFilePatterns": ["/^\\.railway/railway\\.ts$/"],
+      "matchStrings": ["image\\(\"(?<depName>[^:\"]+):(?<currentValue>[^\"]+)\"\\)"],
+      "datasourceTemplate": "docker"
+    }
+  ]
+}
