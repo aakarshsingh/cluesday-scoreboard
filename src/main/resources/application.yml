@@ -7,6 +7,10 @@ spring:
     username: ${PGUSER:postgres}
     password: ${PGPASSWORD:}
     driver-class-name: org.postgresql.Driver
+    hikari:
+      # Open connections stop Railway from putting the idle app to sleep
+      minimum-idle: 0
+      idle-timeout: 120000
   jpa:
     hibernate:
       ddl-auto: update
