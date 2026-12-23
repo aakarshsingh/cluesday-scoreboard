@@ -89,7 +89,15 @@ railway config plan         # always review first — expect 0 destroys
 railway config apply
 ```
 
-`railway config apply` is authoritative: it **removes** anything not declared in `railway.ts`, including variables and the GitHub source. `railway.toml` is the legacy config-as-code file. It is deprecated and stops working on 2026-12-01.
+`railway config apply` is authoritative: it **removes** anything not declared in `railway.ts`, including variables and the GitHub source. The custom domain and its target port (8080, matching `PORT`) are declared there too.
+
+### Running hours
+
+The app only runs on quiz night, to save Railway usage: **Tuesday 17:00 to Wednesday 05:00 IST**. The rest of the week the site is down, including history and user admin.
+
+- Railway starts it on the `cronSchedule` in `railway.ts`, which is in UTC.
+- The app stops itself after `RUN_FOR` (`12h`). An active quiz postpones that until someone ends or discards it. If `RUN_FOR` is unset, as it is locally, the app never stops itself.
+- To run it at another time, use `railway cron run`. It stays up for `RUN_FOR` from then.
 
 ### Persistence
 
