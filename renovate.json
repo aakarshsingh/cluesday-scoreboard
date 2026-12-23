@@ -2,8 +2,9 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Merging to main redeploys the app, which loses a live quiz. So nothing merges by itself, and PRs arrive on Thursdays, well away from Tuesday's quiz night.",
   "extends": ["config:recommended", ":semanticCommitTypeAll(chore)"],
+  "mode": "full",
   "timezone": "Asia/Kolkata",
-  "schedule": ["* 6-22 * * 4"],
+  "schedule": ["* * * * 4"],
   "minimumReleaseAge": "7 days",
   "osvVulnerabilityAlerts": true,
   "packageRules": [
