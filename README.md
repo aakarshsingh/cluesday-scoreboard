@@ -91,15 +91,14 @@ railway config apply
 
 `railway config apply` is authoritative: it **removes** anything not declared in `railway.ts`, including variables and the GitHub source. The custom domain and its target port (8080, matching `PORT`) are declared there too.
 
-### Running hours
+### Sleeping and quiz night
 
-The app only runs on quiz night, to save Railway usage: **Tuesday 17:00 to Wednesday 05:00 IST**. The rest of the week the site is down, including history and user admin.
+The app sleeps when idle, to save Railway usage, and wakes when someone visits. The first page after a sleep takes 15 to 20 seconds and may show an error once, so refresh if it does.
 
-- Railway starts it on the `cronSchedule` in `railway.ts`, which is in UTC.
-- The app stops itself after `RUN_FOR` (`12h`). An active quiz postpones that until someone ends or discards it. If `RUN_FOR` is unset, as it is locally, the app never stops itself.
-- If the app crashes, `run.sh` restarts it, up to 10 times. The live quiz is lost, and `RUN_FOR` counts from the restart.
-- To run it at another time, use `railway cron run` (after `railway link`). It stays up for `RUN_FOR` from then.
-- `railway config apply` and pushes to `main` redeploy, which **stops the app if it is running**. Don't do either on quiz night.
+- **Quiz night:** it stays awake from **Tuesday 16:50 to Wednesday 05:00 IST**. A small `cluesday-wake-up` service opens the site at 16:55 and 17:05 IST. The hours are set in `railway.ts`: `AWAKE_FROM` and `AWAKE_FOR` for the app, and `WAKE_SCHEDULE_UTC` for the wake-up service. Change them together.
+- **Any other day:** open the site and create a quiz. The app stays awake until the quiz is ended or discarded.
+- Railway restarts the app after a crash, but the live quiz is lost.
+- `railway config apply` and pushes to `main` redeploy, which also **loses a live quiz**. Don't do either on quiz night.
 
 ### Persistence
 
