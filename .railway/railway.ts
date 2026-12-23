@@ -31,6 +31,7 @@ export default defineRailway(() => {
     domains: [{ domain: "cluesday.aakarsh.app", port: APP_PORT }],
     env: {
       PORT: String(APP_PORT),
+      APP_URL, // KeepAwakeService opens this to stay awake
       AWAKE_FROM: AWAKE_FROM_IST,
       AWAKE_FOR,
       // Postgres is a separate Railway service; reference its variables.
